@@ -1,0 +1,63 @@
+/*
+ * Labo6_parte_del_arduino.c
+ *
+ * Created: 3/17/2026 6:23:17 PM
+ * Author : willi
+ */ 
+
+#define F_CPU 16000000UL
+#include <avr/io.h>
+#include <avr/interrupt.h>
+#include <util/delay.h>
+#include <stdint.h>
+#include "UART.h"
+
+//Botones
+#define BTN_arriba  PD2   // D2
+#define BTN_abajo     PD3   // D3
+#define BTN_derecha     PD4   // D4
+#define BTN_izquierda     PD5   // D4
+#define BTN_A     PD6   // D4
+#define BTN_B     PD7   // D4
+
+int main(void)
+{
+	DDRD  &= ~((1<<BTN_arriba) | (1<<BTN_abajo) | (1<<BTN_derecha)| (1<<BTN_izquierda)| (1<<BTN_A)| (1<<BTN_B));
+	PORTD |=  ((1<<BTN_arriba) | (1<<BTN_abajo) | (1<<BTN_derecha)| (1<<BTN_izquierda)| (1<<BTN_A)| (1<<BTN_B));
+	
+    UART_init(8);
+    while (1) 
+    {
+		if(!(PIND & (1<<BTN_arriba))){
+			UART_txChar('R');
+			_delay_ms(100);
+			 }
+			 
+		if(!(PIND & (1<<BTN_abajo))){
+			UART_txChar('U');
+			_delay_ms(100);
+		}
+		
+			 
+		 if(!(PIND & (1<<BTN_derecha))){
+			UART_txChar('D');
+			 _delay_ms(100);
+			 }
+			 
+		if(!(PIND & (1<<BTN_izquierda))){
+			UART_txChar('L');
+			_delay_ms(100);
+		}
+		
+		if(!(PIND & (1<<BTN_A))){
+			UART_txChar('A');
+			_delay_ms(100);
+		}
+
+		if(!(PIND & (1<<BTN_B))){
+			UART_txChar('B');
+			_delay_ms(100);
+		}
+    }
+}
+

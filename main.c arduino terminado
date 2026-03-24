@@ -1,0 +1,84 @@
+/*
+ * Labo6_parte_del_arduino.c
+ *
+ * Created: 3/17/2026 6:23:17 PM
+ * Author : willi
+ */ 
+
+#define F_CPU 16000000UL
+#include <avr/io.h>
+#include <util/delay.h>
+#include <stdint.h>
+#include "UART.h"
+
+//Botones
+#define BTN_arriba  PD2   // D2
+#define BTN_abajo     PD3   // D3
+#define BTN_derecha     PD4   // D4
+#define BTN_izquierda     PD5   // D4
+#define BTN_A     PD6   // D4
+#define BTN_B     PD7   // D4
+
+void UART_txString(const char *str){
+	while(*str){
+		UART_txChar(*str);
+		str++;
+	}
+}
+
+uint8_t boton_presionado(uint8_t pin){
+	if (!(PIND & (1 << pin))) { 
+		_delay_ms(30);
+		if (!(PIND & (1 << pin))) { 
+			return 1;
+		}
+	}
+	return 0;
+}
+
+void esperar_soltar(uint8_t pin){
+	while (!(PIND & (1 << pin)));
+	_delay_ms(30);
+	}
+
+int main(void)
+{
+	DDRD  &= ~((1<<BTN_arriba) | (1<<BTN_abajo) | (1<<BTN_derecha)| (1<<BTN_izquierda)| (1<<BTN_A)| (1<<BTN_B));
+	PORTD |=  ((1<<BTN_arriba) | (1<<BTN_abajo) | (1<<BTN_derecha)| (1<<BTN_izquierda)| (1<<BTN_A)| (1<<BTN_B));
+	
+    UART_init(8);
+	_delay_ms(500);
+    while (1) 
+    {
+	    if(boton_presionado(BTN_arriba)){
+		    UART_txString("Arriba\r\n");
+		    esperar_soltar(BTN_arriba);
+	    }
+	    
+	    else if(boton_presionado(BTN_abajo)){
+		    UART_txString("Abajo\r\n");
+		    esperar_soltar(BTN_abajo);
+	    }
+	    
+	    else if(boton_presionado(BTN_derecha)){
+		    UART_txString("Derecha\r\n");
+		    esperar_soltar(BTN_derecha);
+	    }
+	    
+	    else if(boton_presionado(BTN_izquierda)){
+		    UART_txString("Izquierda\r\n");
+		    esperar_soltar(BTN_izquierda);
+	    }
+	    
+	    else if(boton_presionado(BTN_A)){
+		    UART_txString("Accion A\r\n");
+		    esperar_soltar(BTN_A);
+	    }
+	    
+	    else if(boton_presionado(BTN_B)){
+		    UART_txString("Accion B\r\n");
+		    esperar_soltar(BTN_B);
+	    }
+    }
+}
+
